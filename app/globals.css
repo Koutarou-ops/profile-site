@@ -270,3 +270,35 @@ body {
   color: var(--accent);
   font-weight: bold;
 }
+
+/* ===== 連絡先 ===== */
+/* 項目名（メール・GitHub）を左の列、中身を右の列に並べる */
+.contact-list {
+  display: grid;
+  grid-template-columns: 80px 1fr; /* 左の列は 80px、右の列は残り全部 */
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.contact-list dt {
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.contact-list dd {
+  margin: 0;
+  overflow-wrap: anywhere; /* 長い URL がはみ出さないよう、どこでも折り返せるようにする */
+}
+
+.contact-list a {
+  color: var(--accent);
+}
+
+/* ===== フッター ===== */
+.footer {
+  padding: 24px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}

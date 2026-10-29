@@ -56,7 +56,7 @@ export const works: Work[] = [
       "スマホのような狭い画面では、横に並んだ箱を縦に並べ替えて読みやすくした",
     tech: ["HTML", "CSS"],
     github: "https://github.com/Koutarou-ops/hello-html",
-    image: "",
+    image: "/images/hello-html.png",
   },
   {
     title: "飲み会かんたん割り勘",
@@ -75,6 +75,6 @@ export const works: Work[] = [
       "載せる文章を1つのファイルにまとめ、作品を足すだけでカードが増えるようにした",
     tech: ["Next.js", "TypeScript", "CSS"],
     github: "", // GitHub に公開したら URL を入れる
-    image: "",
+    image: "/images/profile-site.png",
   },
 ];

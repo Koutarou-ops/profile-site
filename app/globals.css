@@ -209,3 +209,64 @@ body {
   color: var(--muted);
   font-size: 15px;
 }
+
+/* ===== 作ったもの ===== */
+/* 作品カードを縦に並べる */
+.works-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 写真を左、説明を右に置く。幅が足りないときは、説明が写真の下へ回る */
+.work-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* 縦長の写真を、上の部分だけ四角く切り取って出す */
+.work-image {
+  width: 200px;
+  height: 200px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top; /* 切り取るときに、上の部分を残す */
+}
+
+/* 説明の部分：残りの幅を全部使う。ただし 240px より狭くはしない */
+.work-body {
+  flex: 1;
+  min-width: 240px;
+}
+
+.work-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.work-summary {
+  margin: 0 0 12px;
+}
+
+.work-point {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* 「工夫したこと」の小さな見出し */
+.work-label {
+  display: block;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.work-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+  font-weight: bold;
+}

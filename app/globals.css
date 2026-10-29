@@ -302,3 +302,16 @@ body {
   font-size: 14px;
   text-align: center;
 }
+
+/* ===== スマホなど、幅が狭い画面（560px 以下）のときだけ ===== */
+@media (max-width: 560px) {
+  /* ヘッダーが2行になって高くなるので、そのぶん下で止める */
+  html {
+    scroll-padding-top: 104px;
+  }
+
+  /* 作品の写真を、カードの横幅いっぱいに広げる */
+  .work-image {
+    width: 100%;
+  }
+}

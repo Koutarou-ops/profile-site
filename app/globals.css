@@ -128,3 +128,55 @@ body {
   font-size: 18px;
   font-weight: bold;
 }
+
+/* ===== 区画（プロフィール・好きなこと・作ったもの・連絡先）で共通 ===== */
+.section {
+  padding: 24px 0;
+}
+
+/* 区画の見出し：青い文字＋下に青い線 */
+.section-title {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 24px;
+}
+
+/* 白いカード：角を丸くして、うっすら影を付ける */
+.card {
+  padding: 24px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== プロフィール ===== */
+.about-text {
+  margin: 0;
+}
+
+.about-subtitle {
+  margin: 24px 0 8px;
+  font-size: 16px;
+}
+
+/* タグを横に並べる。入りきらないときは次の行へ折り返す */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none; /* 箇条書きの黒丸を消す */
+}
+
+/* タグ1つ：うすい青の背景で、角を丸くする */
+.tag {
+  padding: 4px 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 999px; /* 大きな値にすると、両はしが半円になる */
+  color: var(--accent);
+  font-size: 14px;
+}

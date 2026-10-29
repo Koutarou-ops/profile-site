@@ -1,12 +1,20 @@
 :root {
-  --background: #ffffff;
+  --background: #f5f8fc; /* ページの背景（うすい青） */
   --foreground: #171717;
+  --accent: #1565c0; /* 目立たせたいところの色（青） */
+  --muted: #555555; /* 説明文などの、少しうすい文字の色 */
+  --card: #ffffff; /* ヘッダーやカードの背景 */
+  --border: #e3eaf3; /* 区切り線 */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --accent: #64b5f6;
+    --muted: #aaaaaa;
+    --card: #1a1a1a;
+    --border: #333333;
   }
 }
 
@@ -15,9 +23,108 @@
   box-sizing: border-box;
 }
 
+/* ページ内リンクで移動するとき、なめらかに動かす。
+   上に貼りついたヘッダーに見出しが隠れないよう、64px 下で止める */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+
 body {
   margin: 0; /* ブラウザが最初から付ける外側の余白を消す（Tailwind が代わりにやっていたこと） */
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Yu Gothic UI", "Hiragino Sans", "Meiryo", sans-serif;
+  line-height: 1.7;
+}
+
+/* ===== ページ全体の幅 ===== */
+/* 横に広がりすぎないよう、最大 860px にして真ん中に置く */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ===== ヘッダー ===== */
+/* sticky ＝ スクロールしても、画面の上に貼りついたままにする */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10; /* ほかの部品より手前に出す */
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+/* 名前を左、リンクを右に置く。幅が足りないときは折り返す */
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+
+.header-name {
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none; /* リンクの下線を消す */
+}
+
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.header-nav a {
+  color: var(--foreground);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+/* マウスを乗せたときに青くする */
+.header-nav a:hover {
+  color: var(--accent);
+}
+
+/* ===== ヒーロー ===== */
+.hero {
+  padding: 56px 0 40px;
+  text-align: center;
+}
+
+/* 丸いアイコン。写真のときも、文字のときも同じ大きさ */
+.hero-icon {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 16px;
+  border-radius: 50%; /* 角を丸くして円にする */
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 56px;
+  font-weight: bold;
+  line-height: 120px; /* 文字を上下の真ん中に置く */
+  object-fit: cover; /* 写真のときに、ゆがまないように切り取る */
+}
+
+.hero-name {
+  margin: 0;
+  font-size: 36px;
+}
+
+.hero-school {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.hero-catch {
+  margin: 20px 0 0;
+  font-size: 18px;
+  font-weight: bold;
 }

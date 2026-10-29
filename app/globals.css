@@ -1,15 +1,6 @@
-@import "tailwindcss";
-
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,7 +10,13 @@
   }
 }
 
+/* 幅の計算に枠線と内側の余白を含める（Tailwind が代わりにやっていたこと） */
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0; /* ブラウザが最初から付ける外側の余白を消す（Tailwind が代わりにやっていたこと） */
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;

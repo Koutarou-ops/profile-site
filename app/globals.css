@@ -180,3 +180,32 @@ body {
   color: var(--accent);
   font-size: 14px;
 }
+
+/* ===== 好きなこと ===== */
+/* 1枚 220px 以上で、入るだけ横に並べる。狭い画面では自動で縦1列になる */
+.likes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.like-card {
+  text-align: center;
+}
+
+.like-emoji {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.like-title {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}
+
+.like-reason {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}

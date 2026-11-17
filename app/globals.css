@@ -1,21 +1,11 @@
 :root {
+  color-scheme: light; /* スクロールバーなども、いつも白い見た目にする */
   --background: #f5f8fc; /* ページの背景（うすい青） */
   --foreground: #171717;
   --accent: #1565c0; /* 目立たせたいところの色（青） */
   --muted: #555555; /* 説明文などの、少しうすい文字の色 */
   --card: #ffffff; /* ヘッダーやカードの背景 */
   --border: #e3eaf3; /* 区切り線 */
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --accent: #64b5f6;
-    --muted: #aaaaaa;
-    --card: #1a1a1a;
-    --border: #333333;
-  }
 }
 
 /* 幅の計算に枠線と内側の余白を含める（Tailwind が代わりにやっていたこと） */

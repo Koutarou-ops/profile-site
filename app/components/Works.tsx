@@ -1,4 +1,4 @@
-import Image from "next/image";
+import WorkImage from "./WorkImage";
 import { works } from "../data/profile";
 
 // 作品カード（画面写真・説明・工夫したこと・使った技術・GitHub へのリンク）
@@ -10,12 +10,10 @@ export default function Works() {
         {works.map((work) => (
           <article key={work.title} className="card work-card">
             {work.image && (
-              <Image
+              <WorkImage
                 src={work.image}
-                alt={`${work.title}の画面`}
-                width={800}
-                height={1500}
-                className="work-image"
+                fullSrc={work.fullImage || work.image}
+                title={work.title}
               />
             )}
             <div className="work-body">

@@ -16,6 +16,7 @@ export type Work = {
   tech: string[]; // 使った技術
   github: string; // GitHub の URL（まだ無いときは ""）
   image: string; // 画面写真の場所（public/ から先。無いときは ""）
+  fullImage?: string; // 拡大したときに出す、サイト全体の写真（省略したら image を使う）
 };
 
 export const profile = {

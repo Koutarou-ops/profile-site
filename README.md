@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 自己紹介サイト（profile-site）
 
-## Getting Started
+インターンの面接官に、自分と作った作品を知ってもらうための1ページのサイトです。
+プロフィール・好きなこと・作ったもの一覧・連絡先を、上から順に読めるようにまとめています。
 
-First, run the development server:
+- 公開 URL：https://profile-site-wheat.vercel.app （今は公開を一時停止中）
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+![サイトの画面](public/images/profile-site.png)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## できること
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 名前・大学・ひとこと自己紹介と、使える技術をタグで表示する
+- 好きなことを3枚のカードで表示する
+- 作ったもの一覧を、作品カード（画面写真・工夫したこと・使った技術・GitHub へのリンク）で表示する
+- 作品の写真をクリックすると、拡大して表示する（写真の外をクリックすると閉じる）
+- スマホのような狭い画面でも、崩れずに読める
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 動かし方（自分のパソコンで見る）
 
-## Learn More
+Node.js が必要です。
 
-To learn more about Next.js, take a look at the following resources:
+1. このフォルダで、必要な部品（パッケージ）を入れる
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. 開発サーバーを起動する
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. ブラウザで http://localhost:3000 を開く
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 文章や作品を変えるとき
+
+サイトに載せる文章は、すべて `app/data/profile.ts` にまとめています。このファイルだけ直せば、画面が変わります。
+
+- `profile`：名前・大学・ひとこと・自己紹介文・使える技術・連絡先
+- `likes`：好きなこと（3つ）
+- `works`：作ったもの一覧。項目を1つ足すと、作品カードが1枚増える
+  - 画面写真は `public/images/` に置き、`image` に `/images/ファイル名` と書く
+
+## ファイル構成
+
+| ファイル・フォルダ | 役割 |
+|---|---|
+| `app/page.tsx` | ページ本体。部品を上から順に並べる |
+| `app/layout.tsx` | ページ全体の枠（タイトルなど） |
+| `app/globals.css` | 見た目 |
+| `app/data/profile.ts` | サイトに載せる文章・作品のデータ |
+| `app/components/` | 画面の部品（ヘッダー・プロフィール・好きなこと・作品・連絡先など） |
+| `public/images/` | 作品の画面写真 |
+
+## 公開のしかた
+
+Vercel と GitHub をつないでいます。`main` ブランチにマージすると、Vercel が自動でサイトを更新します。
+
+## 使った技術
+
+- Next.js（React をもとにした Web サイトを作る仕組み）
+- TypeScript
+- CSS
+- Vercel（サイトの公開）
